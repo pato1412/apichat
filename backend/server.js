@@ -120,14 +120,16 @@ ${contenido}
 `;
 }
 
-function registrarConsulta(topic, pregunta) {
+function registrarConsulta(topic, pregunta, usuario, establecimiento) {
   const archivo = path.join(__dirname, "consultas.csv");
   const fecha = new Date().toISOString();
   // Escapamos comillas dobles y saltos de línea para no romper el CSV
   const preguntaSegura = pregunta.replace(/"/g, '""').replace(/\r?\n/g, " ");
-  const linea = `"${fecha}","${topic}","${preguntaSegura}"\n`;
+  const usuarioSeguro = (usuario || "").replace(/"/g, '""');
+  const establecimientoSeguro = (establecimiento || "").replace(/"/g, '""');
+  const linea = `"${fecha}","${topic}","${usuarioSeguro}","${establecimientoSeguro}","${preguntaSegura}"\n`;
   if (!fs.existsSync(archivo)) {
-    fs.writeFileSync(archivo, '"fecha","tema","pregunta"\n');
+    fs.writeFileSync(archivo, '"fecha","tema","usuario","establecimiento","pregunta"\n');
   }
   fs.appendFile(archivo, linea, (err) => {
     if (err) console.error("No se pudo registrar la consulta:", err);
@@ -136,7 +138,7 @@ function registrarConsulta(topic, pregunta) {
 
 app.post("/api/chat", async (req, res) => {
   try {
-    const { messages, topic, image } = req.body;
+    const { messages, topic, image, usuario, establecimiento } = req.body;
     if (!Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({ error: "Faltan mensajes" });
     }
@@ -147,7 +149,7 @@ app.post("/api/chat", async (req, res) => {
 
     const ultimaPregunta = messages[messages.length - 1];
     if (ultimaPregunta && ultimaPregunta.role === "user") {
-      registrarConsulta(topic, ultimaPregunta.content);
+      registrarConsulta(topic, ultimaPregunta.content, usuario, establecimiento);
     }
 
     // Si viene una imagen, la agregamos como bloque de imagen SOLO en el
