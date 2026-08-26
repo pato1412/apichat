@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prueba local del widget</title>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 20px;">
+  <h1>Página de prueba</h1>
+  <p>Esta es una página cualquiera — simula tu web real. El widget de chat
+     debería aparecer como una burbuja abajo a la derecha.</p>
+  <p>Si no ves la burbuja o el chat no responde, revisá que el backend
+     esté corriendo (<code>node server-ejemplo.js</code> dentro de la
+     carpeta <code>backend</code>, en otra terminal) y que el puerto en
+     <code>data-endpoint</code> de abajo coincida.</p>
+
+  <script
+    src="./chat-widget.js"
+    data-endpoint="http://apichat.luz-azul.com.ar/api/chat"
+    data-title="Capacitación Luz Azul">
+  </script>
+</body>
+</html>
