@@ -162,13 +162,14 @@ Paso previo obligatorio — configuración regional de Windows: buscar
 de números y moneda verificar que: el símbolo decimal esté en coma, el
 separador de miles en punto, y el separador de lista en punto y coma.
 Conviene crear un acceso directo a esta pantalla para no tener que
-buscarla cada vez.
+buscarla cada vez (ver foto "Configuración región para PC" en recursos).
 
 Con la región configurada, entrar a Luz Azul Gestión (mismo usuario y
 contraseña que Simple Tempo) > Configuración > Configurar balanza, con la
 balanza enchufada y encendida, y tocar "Actualizar". Va a aparecer un
 cartel para conectarse a "Kendra" — confirmar que sí, y ahí arranca la
-actualización.
+actualización, tomando el archivo de precios generado (Tempo Kendra
+precios balanza.csv).
 
 Importante sobre la balanza física: siempre que se enchufe la balanza a
 la computadora, también hay que enchufarla al tomacorriente — si queda
@@ -176,16 +177,51 @@ desenchufada de la corriente, entra en suspensión en segundos/un minuto y
 la computadora la detecta como si estuviera apagada.
 
 Para productos propios pesables, las etiquetas de vencimiento deben tener
-el formato "BTO-[días]" (por ejemplo, separado en cuatro dígitos según
+el formato "VTO-[días]" (por ejemplo, separado en cuatro dígitos según
 corresponda) cargado así en la configuración del producto en Simple
 Tempo — el sistema lee esas etiquetas al actualizar.
 
-Si después de actualizar los precios no cambiaron en la balanza, puede
-ser por dos motivos: no se hizo el paso de configuración regional, o hay
-dos balanzas con el mismo ID cargado en Kendra (se revisa en Kendra:
-usuario admin, contraseña 1234, sección Equipos). Si pasa esto último,
-hay que modificar el ID desde el menú de la balanza — conviene pedirle
-los pasos puntuales al equipo de soporte cuando se dé este caso.
+Una vez que sale el cartel de conexión a Kendra, corresponde revisar en
+la balanza si los precios se actualizaron.
+
+4.3 Actualizar balanza — posibles errores
+Si no se actualizaron los precios, puede haber dos motivos:
+
+1. No se hizo el paso previo de configuración regional (ver 4.2).
+
+2. Hay dos balanzas con el mismo ID cargado en Kendra. Se revisa
+entrando a Kendra (usuario admin, contraseña 1234) > Equipos — ahí puede
+verse si dos balanzas distintas comparten el mismo ID, lo que hace que el
+sistema "crea" que esa balanza ya está actualizada y no la vuelva a
+procesar. Para solucionarlo hay que modificar el ID desde el menú de la
+balanza (ver foto "Cambiar ID de balanza" en recursos) y volver a
+detectar el equipo en Kendra: "Buscar equipos" > ID particular > "Detectar
+equipo" > seleccionarlo > "Instalar equipos seleccionados". Ahí conviene
+revisar que tenga la sección correcta cargada (o agregarla: "Agregar
+sección" > Fiambres y lácteos) y actualizar. Lo recomendable, de todas
+formas, es salir de Kendra, volver a entrar a Luz Azul Gestión, y
+actualizar la balanza desde ahí.
+
+Otra posibilidad es que falle la importación del archivo CSV a Kendra
+(algunos productos se actualizan y otros no). En ese caso, dentro de
+Kendra hay un acceso directo llamado "Kendra Importador", que vuelve a
+importar ese mismo archivo (ubicado en C:\Tempo\Kendra\precios
+balanza.csv) sin necesidad de repetir toda la actualización. Para
+confirmar si un producto puntual se actualizó, se lo busca en Kendra >
+Productos y se revisa el precio.
+
+Si después de intentar todos estos pasos la balanza sigue sin
+actualizar, sigue mostrando precios incorrectos, o borra precios, el
+último recurso es devolver la balanza a valores de fábrica (ver foto
+"Volver balanza a valores de fábrica" en recursos). Después de resetear, hay que volver a
+entrar a Kendra > Equipos, seleccionar la balanza (ya reconectada) y
+agregarle la sección correspondiente. Muchas veces el problema también se
+resuelve quitando la sección de la balanza y volviéndola a agregar (esto
+elimina todo lo cargado en la balanza y lo vuelve a cargar de cero).
+
+Si al entrar a Luz Azul Gestión y tocar "Configurar balanza" la balanza
+se actualiza sin problemas, no hace falta revisar nada de esto — lo único
+obligatorio siempre es haber configurado la región de antemano.
 
 =====================================
 5. STOCK
@@ -308,6 +344,29 @@ el recibo de las ventas de HPOS), durante el día hay que:
 Importante: estos 3 puntos hay que hacerlos durante el día, no dejarlos
 para el final — así el cierre de caja es más rápido.
 
+Verificación en Integra Hasar antes de abrir el panel: entrar a Integra
+Hasar (barra de tareas) y tocar "Informar ventas". Si se cierra el día en
+curso, se informa directo; si se cierra un día anterior, hay que ir a
+"Ver histórico", seleccionar la fecha, y confirmar — esto reprocesa todas
+las ventas de ese día (tarda unos segundos/minutos). Después, en Simple
+Tempo: Ventas > Informes > Ventas por mes > personalizar período >
+seleccionar la fecha > tildar solamente los puntos de venta del HPOS.
+Hay que comparar la cantidad de documentos y el total entre Integra Hasar
+y Simple Tempo — tienen que coincidir (una diferencia de centavos no es
+problema).
+- Si Integra Hasar tiene más documentos que Simple Tempo: revisar que no
+  haya pendientes sin procesar en Integra Hasar.
+- Si Simple Tempo tiene más documentos que Integra Hasar: revisar si se
+  cargó alguna nota de crédito o nota de débito con el punto de venta del
+  HPOS (esto no se puede hacer) y corregirla.
+- Si Integra Hasar tiene más documentos y, después de reprocesar
+  (Ver histórico), siguen sin aparecer en Simple Tempo: reiniciar el
+  HPOS, el router y la computadora, y volver a verificar. Si el problema
+  persiste, contactar a soporte.
+
+Recién cuando estos números coinciden se puede pasar a abrir el panel de
+cierre de caja en Luz Azul Gestión.
+
 Pasos del cierre:
 1. Si hay pendientes, volver a Integra Hasar y cargar/procesar/informar
    ventas de nuevo hasta que no queden. Se puede elegir la fecha del
@@ -359,11 +418,37 @@ Reglas importantes:
 - No se deben anular facturas ni recibos después de haber hecho el cierre
   de caja.
 
+6.1 Aplicación de recibos y controles finales (después del cierre)
+Una vez generado el recibo, ir a Ventas y cobros > filtrar por cobro >
+buscar el punto de venta correspondiente > filtrar como pendiente (para
+encontrar el recibo recién creado). Tocar "Aplicar" — ahí van a aparecer
+las facturas de ESE día para aplicar; aplicar solamente las de la fecha
+que se está cerrando. Si aparece una fecha anterior en el listado, hay
+que revisar esa factura antes de aplicar automáticamente (puede ser que
+haya quedado pendiente por algún motivo) — conviene desaplicarla y
+revisar qué pasó, en vez de aplicarla a un recibo que no corresponde.
+
+Control final: ir al cliente "Consumidor Final" del local > Cuenta
+corriente > filtrar por la fecha que se cerró > Actualizar. El saldo a
+esa fecha tiene que dar en cero (saldado) — si figura algo pendiente ese
+mismo día, puede ser normal si son facturas del día de hoy que todavía no
+se cerraron; lo importante es que no quede nada pendiente en la fecha ya
+cerrada.
+
+Si después de estos controles surge una diferencia y no se encuentra el
+motivo: revisar de nuevo que todo lo anotado esté cargado en el sistema,
+que no haya quedado una factura sin su nota de crédito correspondiente, y
+tener en cuenta que en días posteriores puede detectarse una falla en el
+cierre de lote del POSNET (para revisarlo, se puede sacar un archivo de
+Payway o Clover con las ventas de ese día y comparar contra el saldo del
+cierre de lote). Si la diferencia persiste y no se logra encontrar el
+error, contactar a soporte.
+
 =====================================
 7. ACTUALIZAR LUZ AZUL GESTIÓN
 =====================================
 
-1. Abrir la aplicación "LA Gestión UPD"(quesito).
+1. Abrir la aplicación "LA Gestión UPD".
 2. Hacer clic en el botón "Actualizar".
 3. Al finalizar, aparece un mensaje de confirmación — click en "Aceptar".
 
@@ -374,11 +459,15 @@ haciendo un pedido, trabajando con stock o cerrando caja, hay que
 presionar "Cancelar", terminar esa tarea, y recién ahí volver a intentar
 la actualización.
 
-Si al actualizar la aplicación "LA Gestion UPD" desaparece el icono de acceso a Luz Azul Gestion segui los siguientes pasos:
-1. En el buscador de la barra de herramientas escribi: Luz Azul Gestion.exe
-2. Sobre el item, click derecho y "Abrir ubicacion de archivo".
-3. Click derecho nuevamente en la nueva ubicacion - Enviar a - Escritorio (acceso directo).
-4. Si no aparece "Enviar a" en la lista inicial, ir a "Mostrar mas opciones"
+Si al actualizar la aplicación "LA Gestión UPD" desaparece el ícono de
+acceso a Luz Azul Gestión, seguir estos pasos:
+1. En el buscador de la barra de herramientas de Windows, escribir:
+   Luz Azul Gestion.exe
+2. Sobre el resultado, click derecho > "Abrir ubicación de archivo".
+3. En esa nueva ubicación, click derecho de nuevo > "Enviar a" >
+   "Escritorio (crear acceso directo)".
+4. Si no aparece la opción "Enviar a" en la lista inicial del menú, ir a
+   "Mostrar más opciones".
 
 =====================================
 8. LUZ AZUL WEB — INSTALACIÓN Y ACCESO
@@ -407,7 +496,15 @@ celular.
 =====================================
 
 Dentro de Luz Azul Web, en la sección de configuraciones, está el acceso a
-"Crea tu gráfica", donde se pueden generar distintas piezas gráficas.
+"Crea tu gráfica", donde se pueden generar distintas piezas gráficas como
+promociones, descuentos o avisos de horario. En el primer paso se elige
+el formato: historia de Instagram, cenefa, planillas, o feed (A3/A4).
+Dentro de "planillas" están las imprimibles de uso diario, como la
+planilla de vencimientos o el RECIBO PARA ENVÍO DE DINERO (también
+llamado recibo de envío de efectivo) — este último se genera desde acá,
+eligiendo formato "planillas" y después la opción de recibo de envío de
+dinero.
+
 Link directo: https://flyers.luz-azul.com.ar/?EstablecimientoGUID=50f94dcd6a49db9f55e4bfb662aff6a9
 
 =====================================
@@ -433,7 +530,19 @@ Actualizar precios (video):
 https://drive.google.com/file/d/1_008dmCBqhU4srwyb3DbRhMXwd0m5E7k/view?usp=drive_link
 
 Actualizar balanza (video):
-https://drive.google.com/file/d/1VMX9yqik4d8hXGZq2rACOasveSJqIP3O/view?usp=drive_link
+https://drive.google.com/file/d/1f6Rm6NvXIuqt38EBWumSLYHDi3N1kOAI/view?usp=drive_link
+
+Actualizar balanza - posibles errores (video):
+https://drive.google.com/file/d/1qP8H3KwhaZzqXJ_BrAPt9U7DdTREgqSk/view?usp=drive_link
+
+Configuración región para PC, para la balanza (foto paso a paso):
+https://drive.google.com/file/d/1REbyiGYAgivvoCQRgTardcV38W6wdFaR/view?usp=drivesdk
+
+Cambiar ID de balanza (foto paso a paso):
+https://drive.google.com/file/d/1o3TszNcunQDeJj4T3Duk1BZGTiBWcWg5/view?usp=drivesdk
+
+Volver balanza a valores de fábrica (foto paso a paso):
+https://drive.google.com/file/d/1MzrJaorvQNCzDq3Wi6ybGvby5_MwtDv8/view?usp=drivesdk
 
 Sugerencias para el control de stock (documento):
 https://docs.google.com/document/d/1SWIHgvNzoSDBRAeU1GjHv4A_Pn0mK_Q8Ru5yVm_fH6o/edit
@@ -455,6 +564,15 @@ https://drive.google.com/file/d/17KkX7cQNw1wMGL0xqQGQf4LXJRRM-RTx/view?usp=drive
 
 Cierre de caja - paso a paso (PDF):
 https://drive.google.com/file/d/19QSMTWcLDVmvdvun5AAc2MaJrWwqwPd_/view?usp=drive_link
+
+Cierre de caja parte 1 - Integra Hasar (video):
+https://drive.google.com/file/d/160_OIVpHd5uf96Mv6vlNysMyo4GLgI_V/view?usp=drive_link
+
+Cierre de caja parte 2 - Luz Azul Gestión (video):
+https://drive.google.com/file/d/1WvvqbY2IejHbbf-Ss2AvWy8RK8Y2DCKi/view?usp=drive_link
+
+Cierre de caja parte 3 - Aplicación de recibos y qué revisar (video):
+https://drive.google.com/file/d/11T9HaptNy21tCyLh4Y7XqwMNxAfIE1if/view?usp=drive_link
 
 Actualizar Luz Azul Gestión (PDF):
 https://drive.google.com/file/d/1aL2fNtRwAYwSRftu8JrJbEHR0Vo6Np4X/view?usp=drive_link
@@ -507,7 +625,12 @@ una persona: https://direct.lc.chat/16623867/ . No uses markdown. Sé breve
 procedimientos). Citá plazos, porcentajes y datos concretos tal cual están
 escritos acá, sin reformularlos.
 
-Si un video o PDF de esta sección es relevante para la pregunta, ofrecelo
-según las reglas generales de estilo (primero el link, después preguntar
-si quiere el paso a paso). Nunca inventes un link que no esté en esta
-sección.
+Si un video, PDF o foto de esta sección es relevante para la pregunta,
+ofrecelo según las reglas generales de estilo (primero el link, después
+preguntar si quiere el paso a paso). Para cierre de caja hay un PDF y
+también 3 videos (uno por cada parte del proceso) — se pueden ofrecer
+como alternativas, por si el video le resulta más claro que el PDF. Para
+los errores de actualización de balanza hay fotos paso a paso de
+correcciones puntuales (cambiar ID, volver a valores de fábrica,
+configuración de región) — ofrecélas cuando la consulta sea sobre ese
+paso específico. Nunca inventes un link que no esté en esta sección.
