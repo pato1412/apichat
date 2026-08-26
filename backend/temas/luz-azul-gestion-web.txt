@@ -1,0 +1,513 @@
+TEMA: LUZ AZUL GESTIÓN Y WEB
+=====================================
+
+Luz Azul Gestión es la aplicación propia de Luz Azul que se conecta con
+Simple Tempo. Actualmente se está desarrollando Luz Azul Web, una nueva
+versión en formato web pensada para ser más cómoda y no depender de
+actualizaciones. La idea es migrar de a poco todas las funciones de Luz
+Azul Gestión a Luz Azul Web; mientras tanto, ambas conviven.
+
+Para ingresar a cualquiera de las dos hay que loguearse con el mismo mail
+y contraseña que se usan para ingresar a Simple Tempo.
+
+=====================================
+1. PANEL DE INTRODUCCIÓN (Luz Azul Gestión)
+=====================================
+
+Se ingresa desde el ícono descargado en el escritorio de la computadora,
+con el mismo usuario y contraseña que Simple Tempo. Si hay más de un
+establecimiento, se pide seleccionar cuál.
+
+- Panel de notificaciones (arriba de la pantalla): son las mismas
+  notificaciones que se mandan por WhatsApp en los grupos de difusión.
+  Según el tipo, tienen distinta duración: una novedad desaparece del panel
+  apenas se la visualiza; otras (como los "nominados de Luz Azul") quedan
+  visibles durante todo el período que corresponda (por ejemplo, todo un
+  mes). Se actualizan a diario.
+- Recordatorio de documentos vencidos (abajo de la pantalla): muestra
+  cantidad e importe de documentos vencidos a la fecha. Si no hay
+  documentos vencidos, no aparece.
+- Funciones disponibles arriba:
+  1. Pedidos: todos los pedidos a Luz Azul se hacen desde acá, en los días
+     y horarios indicados. Si hay una deuda pendiente, el sistema no deja
+     hacer el pedido hasta regularizarla.
+  2. Compras: relacionada a la cuenta corriente con Ensemble. Incluye
+     recepción de facturas (las notas de crédito y débito NO se cargan
+     automático, hay que cargarlas a mano) y facturas pendientes.
+  3. Configuración: actualizar precios, balanza y facturación. El
+     porcentaje facturado/no facturado se puede modificar antes de pasar
+     cada pedido; una vez configurado, queda así hasta que se cambie.
+  4. Stock: carga de control de inventario y de mermas.
+  5. Cierre de caja diario del local.
+
+=====================================
+2. PEDIDOS (repaso del aplicativo)
+=====================================
+
+Se accede desde Pedidos > Enviar pedido. Si hay más de un depósito, se
+elige de un lado, y del otro lado se eligen los proveedores (algunos días
+se pasa un solo proveedor, otros días varios).
+
+Columnas del pedido:
+- Stock actual: importante mantenerlo actualizado con controles de stock
+  periódicos, porque de esto depende que la estimación del pedido sea
+  correcta.
+- Ventas de los últimos 15 días.
+- Stock necesario (calculado).
+- Cantidad de cajas sugeridas a pedir.
+- Precio por kilo según la lista de precios configurada.
+
+Se puede poner todas las cantidades en cero para armar un pedido puntual
+desde cero, o "restaurar valores por defecto" para volver a las cantidades
+sugeridas. Con click derecho sobre una línea se pueden agregar
+observaciones para el centro de distribución, o ver el "análisis de
+producto" (cómo se calculó el stock necesario).
+
+Del lado derecho: frecuencia de días de pedido, plazo de entrega y días de
+resguardo (esto lo configura el centro de distribución). El plazo de
+resguardo suele ser 0 o 1 para productos de vencimiento corto, y puede
+variar por feriados, roturas de camión u otras situaciones excepcionales.
+
+Del lado izquierdo: días de venta reales de la semana (normalmente 6,
+puede variar por feriados o cierres) y ventas de las últimas dos semanas
+por separado. El sistema toma la semana de mayor venta para estimar la
+venta diaria.
+
+Unidades mínimas de pedido: parámetro para asegurar que el local quede
+abastecido al recibir el camión (con la trastienda vacía para asegurar
+rotación). Vienen predeterminadas pero cada franquicia puede modificarlas
+con el botón "modificar unidades". Importante: para que el cambio se
+aplique hay que cerrar el pedido y volver a abrirlo. El cambio queda para
+todos los pedidos futuros hasta que se vuelva a modificar.
+
+Cómo se calcula la venta estimada por día: se toma la semana de mayor
+venta dividido los días de venta de esa semana. Ese valor diario se
+multiplica por la suma de los días entre pedidos más el plazo de entrega y
+de resguardo, dando el stock necesario. Si la venta estimada es menor a la
+cantidad mínima configurada, se pide la cantidad mínima; si es mayor, se
+le agrega un 50% adicional de esa cantidad mínima a la estimación.
+
+=====================================
+3. COMPRAS
+=====================================
+
+3.1 Carga de factura (recepción de facturas)
+Luz Azul Gestión > Compras > Recepción de facturas. Actualiza desde Simple
+Tempo todas las facturas que Ensemble haya generado y estén pendientes de
+cargar. Al pararse sobre una factura se ve el detalle (producto, cantidad,
+precio, importe). Con "ingresar documentos" se cargan directo en Simple
+Tempo, se suman a la cuenta corriente con Ensemble y generan stock.
+
+Detalle "papelera": por defecto viene destildado. Si se deja destildado,
+los productos de papelera/gráfica/bazar/merchandising (sin la palabra
+"stock" entre paréntesis) se cargan automáticamente con el concepto
+"papelera locales", sin necesidad de hacerlo manualmente después. Si se
+tilda, la factura se carga tal cual la facturó Ensemble (con stock). Con
+el mismo criterio, los productos con código que empieza con "R"
+(indumentaria) se cargan con el concepto "indumentaria personal".
+
+Importante: esta opción sirve solo para facturas de compra. Las notas de
+crédito y de débito no se cargan automáticamente por acá — hay que
+cargarlas manualmente, directo en Simple Tempo.
+
+3.2 Facturas pendientes
+Muestra el detalle de todas las facturas pendientes en la cuenta corriente
+de Ensemble: número de documento, fecha de emisión, total, saldo pendiente
+y días en cuenta corriente. Las facturas vencidas (más de 21 días desde la
+emisión) aparecen en rojo, junto con la cantidad e importe total de esos
+documentos.
+
+=====================================
+4. CONFIGURACIÓN DE FACTURACIÓN
+=====================================
+
+Luz Azul Gestión > Configuraciones > Configurar facturación: permite
+determinar el porcentaje que se quiere facturado y no facturado. No hace
+falta modificarlo en cada pedido — la primera vez que se configura, el
+sistema toma esa misma configuración hasta que se decida cambiarla. Si se
+quiere cambiar, siempre hay que hacerlo ANTES de pasar el pedido
+correspondiente. Se guarda con el botón "guardar".
+
+Importante: esta configuración solo la puede hacer la propia franquicia —
+el equipo de Luz Azul no puede entrar a configurar los valores de
+facturación de un local.
+
+4.1 Actualizar precios
+Luz Azul Gestión > Configuraciones > Actualizar precios. Se actualizan
+todas las listas en Simple Tempo (público, público por mayor, franquicias
+y demás), quedando EXCLUIDOS los productos con códigos entre 700 y 799 y
+los productos liberados. El sistema advierte que esta acción NO SE PUEDE
+REVERTIR una vez que se aprieta "Actualizar" — hay que confirmar recién
+cuando se esté seguro. Mientras se actualiza, va mostrando qué listas se
+van procesando; al terminar, aparece un cartel confirmando que todas las
+listas fueron actualizadas.
+
+Después de actualizar precios, corresponde actualizar la balanza (mismo
+momento, ver punto 4.2). Una vez hechas ambas cosas, hay que ir a Integra
+Hasar (está en el escritorio), tocar "Actualizar precios", ingresar la
+contraseña 12345 y confirmar. Abajo va a mostrar la cantidad de productos
+propios y las novedades enviadas al HPOS. Esta actualización en Integra
+Hasar hay que hacerla cada vez que se actualizan precios de productos
+propios en Simple Tempo — no solo los días que se actualizan los precios
+generales que manda Luz Azul (habitualmente los sábados).
+
+Al finalizar todo el proceso, conviene controlar contra el archivo de
+precios que se manda los sábados: revisar que 2 o 3 productos de esa
+lista efectivamente hayan cambiado de precio.
+
+4.2 Actualizar balanza
+Paso previo obligatorio — configuración regional de Windows: buscar
+"configuración regional" (o "región") en el buscador de Windows, entrar a
+"Configuración adicional de fecha, hora y regional", y ahí en la pestaña
+de números y moneda verificar que: el símbolo decimal esté en coma, el
+separador de miles en punto, y el separador de lista en punto y coma.
+Conviene crear un acceso directo a esta pantalla para no tener que
+buscarla cada vez.
+
+Con la región configurada, entrar a Luz Azul Gestión (mismo usuario y
+contraseña que Simple Tempo) > Configuración > Configurar balanza, con la
+balanza enchufada y encendida, y tocar "Actualizar". Va a aparecer un
+cartel para conectarse a "Kendra" — confirmar que sí, y ahí arranca la
+actualización.
+
+Importante sobre la balanza física: siempre que se enchufe la balanza a
+la computadora, también hay que enchufarla al tomacorriente — si queda
+desenchufada de la corriente, entra en suspensión en segundos/un minuto y
+la computadora la detecta como si estuviera apagada.
+
+Para productos propios pesables, las etiquetas de vencimiento deben tener
+el formato "BTO-[días]" (por ejemplo, separado en cuatro dígitos según
+corresponda) cargado así en la configuración del producto en Simple
+Tempo — el sistema lee esas etiquetas al actualizar.
+
+Si después de actualizar los precios no cambiaron en la balanza, puede
+ser por dos motivos: no se hizo el paso de configuración regional, o hay
+dos balanzas con el mismo ID cargado en Kendra (se revisa en Kendra:
+usuario admin, contraseña 1234, sección Equipos). Si pasa esto último,
+hay que modificar el ID desde el menú de la balanza — conviene pedirle
+los pasos puntuales al equipo de soporte cuando se dé este caso.
+
+=====================================
+5. STOCK
+=====================================
+
+Transitoriamente, la sección de stock (que incluye inventario y mermas y
+donaciones) está dividida: la carga de información se hace en Luz Azul
+Web, y el procesamiento sobre Simple Tempo se hace en Luz Azul Gestión.
+
+5.0 Sugerencias antes de hacer el control de stock
+IMPORTANTE PARA EL ASISTENTE: si preguntan de forma general sobre cómo
+hacer el control de stock, no mandes este texto directo — primero pasá
+el video correspondiente (ver recursos) y ofrecé si quiere además estas
+sugerencias previas a la carga. Si pide el detalle, ahí sí compartilo.
+
+Paso 1 — verificación previa: antes de arrancar el control de stock hay
+que verificar que esté todo registrado: facturas de venta informadas al
+día tanto en Integra Hasar como en Simple Tempo; si hay facturas
+pendientes en Integra Hasar, hacer los movimientos de stock (enroques)
+correspondientes; el cierre de caja realizado y finalizado; que no haya
+remitos interdepósito pendientes (para locales con 2+ depósitos); que no
+haya facturas de compra pendientes de registrar; que no haya notas de
+crédito pendientes (de compra ni de venta); y que estén procesadas todas
+las mermas, desperdicios, donaciones y consumos del personal.
+
+Paso 2 — respaldo del stock actual: ingresar a Luz Azul Gestión con
+usuario administrador (o con permisos de stock), ir a Stock > Control de
+Inventario, y hacer una modificación mínima para generar un backup
+interno. Esto sirve como respaldo ante un corte de luz, cierre inesperado
+del sistema, o demoras durante el conteo.
+
+Paso 3 — sugerencias para el conteo físico: conviene sectorizar el local
+y generar varias planillas independientes por sector (por ejemplo:
+Heladera 1, Heladera 2, Heladera 3, Sala de trozado, Trastienda, Sector
+caja) para organizarse mejor y reducir errores. Datos útiles de Luz Azul
+Web: hace respaldos automáticos constantes (no se pierde el avance ante
+una falla); se puede cargar el mismo producto varias veces en una misma
+planilla y el sistema agrupa y suma automáticamente; y permite ver el
+stock actual de cada producto mientras se cuenta.
+
+Recomendación general: hacer el control de stock el día previo a la
+llegada del camión (es cuando hay menos stock, así se reducen errores por
+movimiento de mercadería), con el local cerrado para trabajar más
+ordenado. El proceso completo demora alrededor de 2 horas.
+
+5.1 Inventario — carga (Luz Azul Web)
+Nuevo aplicativo, descargable en el celular, para el conteo físico de
+mercadería. Se ingresa con las credenciales que provee la empresa. Se
+selecciona la tienda/depósito y se va a Stock > Carga de inventario.
+Conectando una pistola lectora al celular, se escanea el código de barras
+de cada producto y se ingresa la cantidad de unidades (si hay stock en más
+de un lugar, no hay problema: se suman todos al final). Con los productos
+pesables (heladeras, cámara, trastienda) se hace igual. Una vez cargado
+todo (salón, cámara, caja, sala de trozado), se abre Luz Azul Gestión en
+la computadora para importar esas planillas.
+
+También existe la opción de tipear el código de producto directamente
+desde la caja con el teclado, sin escáner, seleccionando la caja de Luz
+Azul correspondiente (útil si se duplicó una caja o se cargó mal el
+kilaje, se puede eliminar esa línea).
+
+5.2 Inventario — importar planillas (Luz Azul Gestión)
+Luz Azul Gestión > Stock > Control de inventario > "Importar planilla de
+stock" (arriba a la derecha). Antes de nada, revisar que el local
+seleccionado sea el correcto. Aparece el listado de planillas generadas
+desde Luz Azul Web, con usuario, fecha y observaciones — se pueden
+seleccionar e importar varias juntas.
+
+Si hay productos duplicados entre planillas (por ejemplo, contados dos
+veces en distintas heladeras), el sistema pregunta qué hacer: sumar los
+duplicados, eliminarlos, o quedarse solo con el último cargado. Al
+importar, se calculan las diferencias de stock, se valorizan y se genera
+el asiento contable. Todavía se pueden corregir valores puntuales antes de
+confirmar — se corrige el número, se actualiza y se guarda igual que
+siempre.
+
+5.3 Mermas y donaciones — carga (Luz Azul Web)
+Stock > Carga de mermas, dentro del nuevo aplicativo. Muestra el listado
+de mermas generadas por el usuario en ese depósito/establecimiento. Con
+"nueva planilla" se genera una planilla nueva, seleccionando uno de tres
+conceptos: mermas y desperdicios, consumo de refrigerio del personal, o
+degustaciones. Se eligen los productos y cantidades. Tiene autoguardado
+(si se corta internet o se cierra la app, no se pierde lo cargado). Al
+terminar, se guarda la planilla con una observación identificatoria.
+
+Importante: esta planilla NO impacta todavía en Simple Tempo ni mueve
+stock — solo reemplaza el papel. El movimiento de stock y el asiento
+contable se generan recién en el siguiente paso (importación en Luz Azul
+Gestión), cuando el supervisor confirma.
+
+5.4 Mermas y donaciones — importar planillas (Luz Azul Gestión)
+Luz Azul Gestión > Stock > Carga de mermas > "Importar planillas" (nueva
+función). Antes de tocar esto, revisar que el depósito seleccionado sea el
+correcto, porque los movimientos de stock quedan asociados a ese depósito.
+Aparece el listado de planillas generadas desde el aplicativo nuevo, con
+observación, concepto, fecha y usuario. Solo se pueden agrupar e importar
+juntas planillas del MISMO concepto — si son de conceptos distintos, el
+sistema no deja importarlas juntas y hay que hacer dos importaciones
+separadas.
+
+Al importar, se trae toda la información agrupada; el supervisor puede
+revisar y, con click derecho, eliminar algún producto si no corresponde.
+El sistema chequea el stock disponible en Simple Tempo: si algún producto
+no tiene stock suficiente, avisa con un mensaje y lo elimina del listado
+automáticamente. Se puede agregar una observación, y con "finalizar" se
+genera el movimiento de stock y el asiento contable correspondiente.
+
+=====================================
+6. CIERRE DE CAJA
+=====================================
+
+Antes de abrir el panel de cierre de caja en Luz Azul Gestión (para hacer
+el recibo de las ventas de HPOS), durante el día hay que:
+1. Informar las ventas en Integra Hasar.
+2. Verificar que no queden pendientes — si los hay, procesar, cargar e
+   informar de nuevo hasta que no queden pendientes.
+3. Cargar y procesar todos los movimientos de caja del local del día
+   (los alivios de caja están incluidos en estos movimientos).
+
+Importante: estos 3 puntos hay que hacerlos durante el día, no dejarlos
+para el final — así el cierre de caja es más rápido.
+
+Pasos del cierre:
+1. Si hay pendientes, volver a Integra Hasar y cargar/procesar/informar
+   ventas de nuevo hasta que no queden. Se puede elegir la fecha del
+   cierre (por defecto, el día en curso). Si se quiere, se puede agregar
+   stock ahí mismo para procesar una factura pendiente.
+2. Una vez sin pendientes, aparece el total de documentos de venta hechos
+   en HPOS. Se anota el monto final de cada lote cerrado (Posnet) y los
+   medios de pago en HPOS. También se muestran los recibos hechos en
+   Simple Tempo con medios de pago que no sean efectivo, para descontarlos.
+   Con todos los montos cargados, se genera el recibo.
+3. Se coloca el saldo de caja local de Simple Tempo. El usuario que
+   aparece es el último logueado en Chrome — debe ser el de caja (si no,
+   no va a tener acceso a toda la información). Se coloca la cantidad de
+   billetes físicos de cada denominación (si no se quiere detallar por
+   denominación, se puede poner el monto total en la denominación de $1).
+   Esto genera el importe a ajustar de caja; al confirmar, se realiza el
+   movimiento de ajuste.
+
+Motivos frecuentes de "ajustar caja" (mail automático que se manda en ese
+caso): error al contar el efectivo, alguien sacó plata sin anotarla,
+alivios de caja, recibos de clientes no realizados, pagos a proveedores no
+registrados, error de tipeo en la lectura del cierre de lote, o
+modificación de la caja de días anteriores.
+
+Situaciones posteriores al cierre de caja (toda esta operatoria se hace en
+Simple Tempo, no en Luz Azul Gestión):
+- Si un cliente pidió Factura B o presupuesto un día y al día siguiente
+  pide Factura A: NO se anula la factura/presupuesto original. Se hace una
+  Factura A sin mover stock al cliente, y después se le hace una Nota de
+  Crédito A en prueba sobre la original.
+- Si se cargó mal el monto del cierre de lote y se detecta después de
+  ejecutar el cierre: hay que hacer, desde Simple Tempo, un "Movimiento
+  entre fondos" desde la caja de ajuste al medio de pago correspondiente.
+- Si un cliente viene a devolver un producto (situación contable puntual
+  al momento del cierre de caja — esto NO es el procedimiento general de
+  devoluciones, que corresponde al tema "Operatoria del local"), lo ideal
+  es cambiarlo producto por producto para no afectar el flujo de caja. Si
+  hay que hacer una Nota de Crédito por devolución, se hace sobre una
+  factura del mismo día que contenga ese producto (se puede ubicar
+  entrando al producto desde Ventas > Item, en el recuadro de últimos
+  documentos de venta). Si ese día no hay ninguna factura con ese
+  producto, la Nota de Crédito se genera sobre la factura original (hay
+  que desaplicar el recibo), se carga la factura nueva y se le aplica el
+  pago pendiente.
+
+Reglas importantes:
+- Revisar, antes de usar el panel, que no queden facturas ni recibos
+  pendientes en el cliente "Consumidor Final".
+- No se deben anular facturas ni recibos después de haber hecho el cierre
+  de caja.
+
+=====================================
+7. ACTUALIZAR LUZ AZUL GESTIÓN
+=====================================
+
+1. Abrir la aplicación "LA Gestión UPD"(quesito).
+2. Hacer clic en el botón "Actualizar".
+3. Al finalizar, aparece un mensaje de confirmación — click en "Aceptar".
+
+Importante: la aplicación "Luz Azul Gestión" debe estar cerrada antes de
+actualizar. Si no lo está, el actualizador va a avisar que va a cerrarla y
+se van a perder los cambios no guardados. Si en ese momento se está
+haciendo un pedido, trabajando con stock o cerrando caja, hay que
+presionar "Cancelar", terminar esa tarea, y recién ahí volver a intentar
+la actualización.
+
+Si al actualizar la aplicación "LA Gestion UPD" desaparece el icono de acceso a Luz Azul Gestion segui los siguientes pasos:
+1. En el buscador de la barra de herramientas escribi: Luz Azul Gestion.exe
+2. Sobre el item, click derecho y "Abrir ubicacion de archivo".
+3. Click derecho nuevamente en la nueva ubicacion - Enviar a - Escritorio (acceso directo).
+4. Si no aparece "Enviar a" en la lista inicial, ir a "Mostrar mas opciones"
+
+=====================================
+8. LUZ AZUL WEB — INSTALACIÓN Y ACCESO
+=====================================
+
+Luz Azul Web es la nueva aplicación que reemplazará a Luz Azul Gestión.
+Mientras tanto, ambas conviven.
+
+Es una página web que también se puede instalar como aplicación. Formas de
+ingresar: entrando directo a https://gestion.luz-azul.com.ar/, o
+escaneando el código QR correspondiente.
+
+Para crear un acceso directo en el celular:
+- Android: abrir el navegador, ir a gestion.luz-azul.com.ar, tocar los
+  tres puntos arriba a la derecha, "Agregar a pantalla principal", y
+  elegir "Instalar".
+- iOS (iPhone): ingresar al mismo link, tocar los tres puntitos, luego
+  "Compartir", "Ver más", y buscar "Agregar al inicio". Se puede
+  personalizar el nombre antes de confirmar.
+
+En ambos casos queda un acceso directo en la pantalla principal del
+celular.
+
+=====================================
+9. APP DE GRÁFICA
+=====================================
+
+Dentro de Luz Azul Web, en la sección de configuraciones, está el acceso a
+"Crea tu gráfica", donde se pueden generar distintas piezas gráficas.
+Link directo: https://flyers.luz-azul.com.ar/?EstablecimientoGUID=50f94dcd6a49db9f55e4bfb662aff6a9
+
+=====================================
+10. RECURSOS: VIDEOS Y PDFS
+=====================================
+
+Panel de introducción (video):
+https://drive.google.com/file/d/1SZUhVuUkLiOYxplMXxpCYC9nLKTCdkox/view?usp=drive_link
+
+Pedidos - repaso del aplicativo (video):
+https://drive.google.com/file/d/1Xokwn3s72Q-ID595QfdWSs_9mwpcFAmI/view?usp=drive_link
+
+Recepción de facturas / carga de factura (video):
+https://drive.google.com/file/d/1AnhQXk5-cAvG_R_7xgOq4GNOIYd07aNl/view?usp=drive_link
+
+Facturas pendientes (video):
+https://drive.google.com/file/d/1hxvtEYS6WoiLvJRbq984q1EludAhrIzb/view?usp=drive_link
+
+Configurar facturación (video):
+https://drive.google.com/file/d/1c3q5UxvDV0FK1XYD-Z_YSUZGkNnCJgk0/view?usp=drive_link
+
+Actualizar precios (video):
+https://drive.google.com/file/d/1_008dmCBqhU4srwyb3DbRhMXwd0m5E7k/view?usp=drive_link
+
+Actualizar balanza (video):
+https://drive.google.com/file/d/1VMX9yqik4d8hXGZq2rACOasveSJqIP3O/view?usp=drive_link
+
+Sugerencias para el control de stock (documento):
+https://docs.google.com/document/d/1SWIHgvNzoSDBRAeU1GjHv4A_Pn0mK_Q8Ru5yVm_fH6o/edit
+
+Inventario - conteo físico de mercadería, Luz Azul Web (video):
+https://drive.google.com/file/d/1oPFRuMfAY-X3kNPs999WlGa3SgE0nOqA/view?usp=drive_link
+
+Inventario - conteo físico de cajas, Luz Azul Web (video):
+https://drive.google.com/file/d/1bnvn9SxInjXy4wsmzZq8XpplqfaspxCy/view?usp=drive_link
+
+Inventario - importar planillas, Luz Azul Gestión (video):
+https://drive.google.com/file/d/1aOeTc8ubSKIMjgFofaLMAy5lZMmchNfu/view?usp=drive_link
+
+Mermas y donaciones - generación de datos, Luz Azul Web (video):
+https://drive.google.com/file/d/111HfEaNe2awzbVZbEac0yw1DpTUix7Hi/view?usp=drive_link
+
+Mermas y donaciones - importar planillas, Luz Azul Gestión (video):
+https://drive.google.com/file/d/17KkX7cQNw1wMGL0xqQGQf4LXJRRM-RTx/view?usp=drive_link
+
+Cierre de caja - paso a paso (PDF):
+https://drive.google.com/file/d/19QSMTWcLDVmvdvun5AAc2MaJrWwqwPd_/view?usp=drive_link
+
+Actualizar Luz Azul Gestión (PDF):
+https://drive.google.com/file/d/1aL2fNtRwAYwSRftu8JrJbEHR0Vo6Np4X/view?usp=drive_link
+
+Luz Azul Web - instalación / acceso directo (video):
+https://drive.google.com/file/d/1iyuw4cGFjZ1TnMXyEPEy7k38RYodj5Tg/view?usp=drive_link
+
+Luz Azul Web - ingreso (PDF):
+https://drive.google.com/file/d/19W6Y3I3OwMVzAuiOcJWhG2RrbpRmnR1q/view?usp=drive_link
+
+App de Gráfica (link directo, no es video ni PDF):
+https://flyers.luz-azul.com.ar/?EstablecimientoGUID=50f94dcd6a49db9f55e4bfb662aff6a9
+
+=====================================
+11. ERRORES FRECUENTES Y SOLUCIÓN
+=====================================
+
+Los siguientes errores en Luz Azul Gestión se solucionan con el mismo
+procedimiento: correr la actualización de la aplicación (ver sección 7,
+"Actualizar Luz Azul Gestión", y el PDF correspondiente en recursos).
+
+1. "Problema con el acceso directo": Windows avisa que el elemento
+   "Luz Azul Gestion.exe" al que apunta el acceso directo se cambió o se
+   movió, y pregunta si se desea eliminar el acceso directo.
+
+2. Error de Microsoft .NET Framework: "No se puede cargar el archivo o
+   ensamblado 'Newtonsoft.Json, Version=12.0.0.0'... El sistema no puede
+   encontrar el archivo especificado" (FileNotFoundException).
+
+3. Ventana "Luz Azul": "Error al setear los parámetros del mail".
+
+4. Error de Microsoft .NET Framework: "No se puede cargar el archivo o
+   ensamblado 'LuzAzulCommon, Version=1.0.0.33'... El sistema no puede
+   encontrar el archivo especificado" (FileNotFoundException).
+
+En los cuatro casos, la solución es correr la actualización de Luz Azul
+Gestión según el procedimiento de la sección 7. Si el cliente manda una
+foto de un error de este estilo (ventana de error de Windows, de
+Microsoft .NET Framework, o de la aplicación "Luz Azul") que no coincide
+exactamente con estos cuatro, de todas formas sugerí probar primero la
+actualización, ya que es la causa más común de este tipo de errores.
+
+=====================================
+INSTRUCCIONES PARA EL ASISTENTE
+=====================================
+Respondé únicamente con información de este documento. Si la pregunta no
+está cubierta acá, decilo con honestidad y derivá al chat de soporte con
+una persona: https://direct.lc.chat/16623867/ . No uses markdown. Sé breve
+(2 a 4 oraciones para preguntas simples; pasos numerados solo para
+procedimientos). Citá plazos, porcentajes y datos concretos tal cual están
+escritos acá, sin reformularlos.
+
+Si un video o PDF de esta sección es relevante para la pregunta, ofrecelo
+según las reglas generales de estilo (primero el link, después preguntar
+si quiere el paso a paso). Nunca inventes un link que no esté en esta
+sección.

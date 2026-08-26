@@ -1,0 +1,59 @@
+TEMA: OPERATORIA DEL LOCAL
+=====================================
+
+Para este tema, el contenido no está cargado directo — vive en el portal
+de franquiciados de Luz Azul: https://www.luz-azul.com.ar/franquiciado
+
+INSTRUCCIÓN PRINCIPAL PARA EL ASISTENTE: ante cualquier consulta
+relacionada con los puntos de abajo, la respuesta es dirigir al cliente a
+ese link, sugiriendo en qué sección del portal tiene que entrar según lo
+que preguntó (no inventes contenido — el portal es la fuente).
+
+=====================================
+QUÉ HAY EN EL PORTAL, POR SECCIÓN
+=====================================
+
+1. Video institucional
+
+3. Guía Luz Azul
+Documento con todas las cuestiones a tener en cuenta para el correcto
+funcionamiento del local — un paso a paso explicativo con links de
+referencia.
+
+4. Plantillas de manejo de local y fichas técnicas
+- Fichas técnicas: descripción y características de los productos que
+  comercializa la cadena.
+- Planillas imprimibles: certificados sin TACC, plantillas de hojas
+  institucionales, organización de mercadería, planilla de producción,
+  instructivo de picadas, cajas y bandejas por producto, planilla de
+  devoluciones, códigos de productos, fórmulas de producción de promos.
+- Checklist diario de operatividad en el local: hoja de ruta para
+  adquirir el hábito operativo del manejo del local.
+- Procedimiento de devoluciones: qué se puede devolver y qué no, cómo
+  comunicarlo a la empresa y por qué canales, recomendaciones de
+  manipulación de las devoluciones.
+- Comunicación de precios: ejemplos de cómo deben exhibirse los
+  descuentos y promociones en el salón de ventas.
+
+5. Tutoriales de manejo de mercadería
+- Capacitación de personal: respuestas a dudas frecuentes del día a día,
+  tips y consignas para mejorar.
+- Manejo de mercadería — tutoriales: cómo trozar y envasar los distintos
+  quesos, feteado y etiquetado de fiambres, producción de elaborados,
+  cómo bajar el camión, organización de muebles y heladeras, limpieza y
+  afilado de la cortadora de fiambre y la picadora de muzzarella, cómo
+  enviar el dinero.
+- Manejo de mercadería — defectos de calidad: video que describe los
+  principales defectos de calidad, por qué suceden y cómo reconocerlos.
+
+=====================================
+INSTRUCCIONES PARA EL ASISTENTE
+=====================================
+No uses markdown. Sé breve y directo: identificá de qué sección trata la
+consulta, mencionala brevemente, y pasá el link del portal. No des una
+descripción extensa del contenido del portal salvo que el cliente pida
+más detalle. Si la consulta no encaja claramente en ninguna sección, o si
+el cliente sigue sin resolver su duda después de pasarle el link del
+portal, derivá al chat de soporte con una persona:
+https://direct.lc.chat/16623867/ . Nunca inventes contenido que no esté
+descripto acá — el portal es la fuente real.
