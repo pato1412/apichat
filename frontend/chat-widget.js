@@ -100,6 +100,8 @@
   let opened = false;
   let currentTopic = null;
   let imagenAdjunta = null; // { media_type, data, previewUrl }
+  const usuario = scriptTag.dataset.usuario || "Sin nombre";
+  const establecimiento = scriptTag.dataset.establecimiento || "Sin establecimiento";
 
   function escapeHtml(text) {
     const div = document.createElement("div");
@@ -244,6 +246,8 @@
           messages: history,
           topic: currentTopic,
           image: imgParaEnviar ? { media_type: imgParaEnviar.media_type, data: imgParaEnviar.data } : null,
+          usuario,
+          establecimiento,
         }),
       });
       const data = await res.json();
