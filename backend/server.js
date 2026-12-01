@@ -191,5 +191,30 @@ app.get("/", (req, res) => {
   res.send('Bienvenido al API WEB CHAT de luz azul!'); 
 });
 
+app.get('/descargar-csv', (req, res) => {
+    const rutaArchivo = path.join(__dirname, 'consultas.csv'); 
+
+    // Obtener la fecha y hora actual
+    const ahora = new Date();
+    
+    // Formatear la fecha como YYYY-MM-DD
+    const fecha = ahora.toISOString().split('T')[0]; 
+    
+    // Formatear la hora como HH-MM-SS (reemplazando los dos puntos para evitar problemas en nombres de archivo)
+    const hora = ahora.toTimeString().split(' ')[0].replace(/:/g, '-'); 
+
+    // Construir el nombre dinámico del archivo
+    const nombreDescarga = `consultas-chat-${fecha}-${hora}.csv`;
+
+    res.download(rutaArchivo, nombreDescarga, (err) => {
+        if (err) {
+            console.error("Error al descargar:", err);
+            if (!res.headersSent) {
+                res.status(500).send("No se pudo descargar el archivo.");
+            }
+        }
+    });
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`Servidor corriendo en puerto ${PORT}`));
